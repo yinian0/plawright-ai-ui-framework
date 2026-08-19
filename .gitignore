@@ -6,7 +6,12 @@ __pycache__/
 .pytest_cache/
 
 # 运行产物（HTML 报告、trace、截图），不入库
-web-ui-testing/reports/
+reports/
+!reports/.gitkeep
+
+# 登录态缓存 / 测试临时结果
+.auth/
+test-results/
 
 # 虚拟环境
 .venv/

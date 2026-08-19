@@ -1,6 +1,0 @@
-__pycache__/
-.pytest_cache/
-reports/
-!reports/.gitkeep
-.auth/
-test-results/
