@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>建设中 - ERP 系统</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main-wrap">
+    <header id="topbar"></header>
+    <main class="content">
+      <div class="card">
+        <div class="stub-box">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6a1 1 0 0 1 1-1h4l2 2h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+          <div class="stub-name" id="stub-name"></div>
+          <div>该模块为演示占位，尚未建设</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  ERP.guard();
+  const m = new URLSearchParams(location.search).get('m') || '模块';
+  ERP.renderChrome('', m);
+  document.title = m + ' - ERP 系统';
+  document.getElementById('stub-name').textContent = '模块「' + m + '」建设中';
+</script>
+</body>
+</html>

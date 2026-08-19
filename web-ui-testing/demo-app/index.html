@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>首页 - ERP 系统</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main-wrap">
+    <header id="topbar"></header>
+    <main class="content">
+      <h1>首页</h1>
+
+      <!-- 统计卡片（演示数据） -->
+      <div class="stat-grid">
+        <div class="card stat-card">
+          <span class="stat-icon c-blue"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 4l5 5.5L15 4M10 9.5V16M6 11.5h8M6 14h8"/></svg></span>
+          <div>
+            <div class="stat-label">今日销售额</div>
+            <div class="stat-value">128,560.00<span class="unit">元</span></div>
+            <div class="stat-trend">较昨日 <span class="up">↑ 12.5%</span></div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-icon c-green"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="7" width="12" height="10" rx="1.5"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg></span>
+          <div>
+            <div class="stat-label">今日采购额</div>
+            <div class="stat-value">86,230.00<span class="unit">元</span></div>
+            <div class="stat-trend">较昨日 <span class="down">↓ 5.2%</span></div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-icon c-orange"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7.5 10 4l7 3.5v7L10 18l-7-3.5z"/><path d="M3 7.5 10 11l7-3.5M10 11v7"/></svg></span>
+          <div>
+            <div class="stat-label">库存总金额</div>
+            <div class="stat-value">2,568,400.00<span class="unit">元</span></div>
+            <div class="stat-trend">较昨日 <span class="up">↑ 3.1%</span></div>
+          </div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-icon c-purple"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M7 7.5 10 10.5 13 7.5M10 10.5V14M7.5 12.5h5"/></svg></span>
+          <div>
+            <div class="stat-label">应收账款</div>
+            <div class="stat-value">1,268,900.00<span class="unit">元</span></div>
+            <div class="stat-trend">较昨日 <span class="up">↑ 8.7%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <!-- 销售趋势（演示数据，静态 SVG 折线图） -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">销售趋势</h2>
+            <div class="spacer">
+              <div class="tabs">
+                <button type="button" class="active">近7天</button>
+                <button type="button">近30天</button>
+                <button type="button">本月</button>
+              </div>
+              <button type="button" class="icon-btn">⋯</button>
+            </div>
+          </div>
+          <svg viewBox="0 0 575 240" width="100%" role="img" aria-label="销售趋势折线图">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2f7cf6" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#2f7cf6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g font-size="11" fill="#8a8f99">
+              <text x="45" y="34" text-anchor="end">180,000</text>
+              <text x="45" y="64" text-anchor="end">150,000</text>
+              <text x="45" y="94" text-anchor="end">120,000</text>
+              <text x="45" y="124" text-anchor="end">90,000</text>
+              <text x="45" y="154" text-anchor="end">60,000</text>
+              <text x="45" y="184" text-anchor="end">30,000</text>
+              <text x="45" y="214" text-anchor="end">0</text>
+            </g>
+            <g stroke="#f0f0f2">
+              <line x1="50" y1="30" x2="550" y2="30"/><line x1="50" y1="60" x2="550" y2="60"/>
+              <line x1="50" y1="90" x2="550" y2="90"/><line x1="50" y1="120" x2="550" y2="120"/>
+              <line x1="50" y1="150" x2="550" y2="150"/><line x1="50" y1="180" x2="550" y2="180"/>
+              <line x1="50" y1="210" x2="550" y2="210"/>
+            </g>
+            <text x="50" y="16" font-size="11" fill="#8a8f99">（元）</text>
+            <polygon points="50,168 133,130 217,105 300,138 383,72 467,132 550,107 550,210 50,210" fill="url(#areaFill)"/>
+            <polyline points="50,168 133,130 217,105 300,138 383,72 467,132 550,107" fill="none" stroke="#2f7cf6" stroke-width="2"/>
+            <g fill="#fff" stroke="#2f7cf6" stroke-width="2">
+              <circle cx="50" cy="168" r="3.5"/><circle cx="133" cy="130" r="3.5"/><circle cx="217" cy="105" r="3.5"/>
+              <circle cx="300" cy="138" r="3.5"/><circle cx="383" cy="72" r="3.5"/><circle cx="467" cy="132" r="3.5"/><circle cx="550" cy="107" r="3.5"/>
+            </g>
+            <g font-size="11" fill="#8a8f99" text-anchor="middle">
+              <text x="50" y="228">05-11</text><text x="133" y="228">05-12</text><text x="217" y="228">05-13</text>
+              <text x="300" y="228">05-14</text><text x="383" y="228">05-15</text><text x="467" y="228">05-16</text><text x="550" y="228">05-17</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 业务单据统计（演示数据，静态 SVG 环形图） -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">业务单据统计</h2>
+            <div class="spacer">
+              <select class="mini-select"><option>今日</option><option>近7天</option><option>本月</option></select>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 200 200" width="170" role="img" aria-label="业务单据统计环形图">
+              <g transform="rotate(-90 100 100)" fill="none" stroke-width="34">
+                <circle cx="100" cy="100" r="70" stroke="#2f7cf6" stroke-dasharray="153.94 439.82" stroke-dashoffset="0"/>
+                <circle cx="100" cy="100" r="70" stroke="#34c98e" stroke-dasharray="118.75 439.82" stroke-dashoffset="-153.94"/>
+                <circle cx="100" cy="100" r="70" stroke="#f7b500" stroke-dasharray="92.36 439.82" stroke-dashoffset="-272.69"/>
+                <circle cx="100" cy="100" r="70" stroke="#8b5cf6" stroke-dasharray="70.37 439.82" stroke-dashoffset="-365.05"/>
+                <circle cx="100" cy="100" r="70" stroke="#46c2cb" stroke-dasharray="26.39 439.82" stroke-dashoffset="-435.42"/>
+              </g>
+            </svg>
+            <div class="legend">
+              <div class="legend-row"><span class="dot" style="background:#2f7cf6"></span><span class="name">销售订单</span><span class="count">125</span><span class="pct">(35%)</span></div>
+              <div class="legend-row"><span class="dot" style="background:#34c98e"></span><span class="name">采购订单</span><span class="count">98</span><span class="pct">(27%)</span></div>
+              <div class="legend-row"><span class="dot" style="background:#f7b500"></span><span class="name">入库单</span><span class="count">76</span><span class="pct">(21%)</span></div>
+              <div class="legend-row"><span class="dot" style="background:#8b5cf6"></span><span class="name">出库单</span><span class="count">58</span><span class="pct">(16%)</span></div>
+              <div class="legend-row"><span class="dot" style="background:#46c2cb"></span><span class="name">其他单据</span><span class="count">23</span><span class="pct">(6%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 待办事项（演示数据） -->
+      <div class="card table-card">
+        <div class="card-head">
+          <h2 class="card-title">待办事项</h2>
+          <div class="spacer"><a class="link" href="order.html">查看全部 &gt;</a></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>事项</th><th>单据类型</th><th>单据编号</th><th>业务日期</th><th>来源</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>请审核采购订单</td><td>采购订单</td><td>PO20250517001</td><td>2025-05-17</td><td>供应商：华南贸易有限公司</td><td><span class="tag warn">待审核</span></td><td><a class="link" href="stub.html?m=采购订单">处理</a></td></tr>
+            <tr><td>请审核销售订单</td><td>销售订单</td><td>SO20250517003</td><td>2025-05-17</td><td>客户：上海科技有限公司</td><td><span class="tag warn">待审核</span></td><td><a class="link" href="order.html">处理</a></td></tr>
+            <tr><td>库存预警通知</td><td>库存预警</td><td>YW20250517002</td><td>2025-05-17</td><td>物料：A1001 台式电脑</td><td><span class="tag alert">预警</span></td><td><a class="link" href="stub.html?m=库存预警">查看</a></td></tr>
+            <tr><td>请处理付款申请</td><td>付款申请</td><td>FK20250516001</td><td>2025-05-16</td><td>供应商：华东电子有限公司</td><td><span class="tag info">待处理</span></td><td><a class="link" href="stub.html?m=付款申请">处理</a></td></tr>
+            <tr><td>请审核入库单</td><td>入库单</td><td>RK20250516002</td><td>2025-05-16</td><td>仓库：成品仓</td><td><span class="tag warn">待审核</span></td><td><a class="link" href="stub.html?m=入库单">处理</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  ERP.guard();
+  ERP.renderChrome('dashboard', '首页');
+</script>
+</body>
+</html>

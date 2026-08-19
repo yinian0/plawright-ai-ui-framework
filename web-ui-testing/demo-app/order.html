@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>销售订单 - ERP 系统</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main-wrap">
+    <header id="topbar"></header>
+    <main class="content">
+
+      <button id="btn-add" class="primary">新建订单</button>
+
+      <div class="form-panel" id="add-form">
+        <form aria-label="订单编辑">
+          <label for="select-customer">客户</label>
+          <select id="select-customer"></select>
+          <label for="select-product">商品</label>
+          <select id="select-product"></select>
+          <label for="input-qty">数量</label>
+          <input id="input-qty" type="number" min="1">
+          <div style="margin-top:16px">
+            <button type="button" id="btn-save" class="primary">保存</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="toast" role="status"></div>
+
+      <table class="data-table">
+        <thead><tr><th>订单号</th><th>客户</th><th>商品</th><th>数量</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="order-list"></tbody>
+      </table>
+
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  ERP.guard();
+  ERP.renderChrome('order', '销售订单');
+
+  function render() {
+    const orders = ERP.store.get('erp_orders', []);
+    const tbody = document.getElementById('order-list');
+    tbody.innerHTML = '';
+    orders.forEach((o, i) => {
+      const tr = document.createElement('tr');
+      const badge = o.status === '待审核'
+        ? '<span class="badge pending">待审核</span>'
+        : '<span class="badge done">已审核</span>';
+      const action = o.status === '待审核'
+        ? `<button type="button" data-action="audit" data-index="${i}">审核</button>`
+        : '';
+      tr.innerHTML = `<td>${o.id}</td><td>${o.customer}</td><td>${o.product}</td>` +
+        `<td>${o.quantity}</td><td>${badge}</td><td>${action}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('btn-add').addEventListener('click', () => {
+    const customers = ERP.store.get('erp_customers', []);
+    const products = ERP.store.get('erp_products', []);
+    document.getElementById('select-customer').innerHTML =
+      customers.map(c => `<option>${c.name}</option>`).join('');
+    document.getElementById('select-product').innerHTML =
+      products.map(p => `<option>${p.name}</option>`).join('');
+    document.getElementById('input-qty').value = '';
+    document.getElementById('add-form').style.display = 'block';
+  });
+
+  document.getElementById('btn-save').addEventListener('click', () => {
+    const customer = document.getElementById('select-customer').value;
+    const product = document.getElementById('select-product').value;
+    const quantity = document.getElementById('input-qty').value;
+    if (!customer || !product || !quantity) return;
+    const orders = ERP.store.get('erp_orders', []);
+    orders.push({
+      id: 'SO' + Date.now(),
+      customer, product, quantity,
+      status: '待审核',
+    });
+    ERP.store.set('erp_orders', orders);
+    ERP.toast('保存成功');
+    document.getElementById('add-form').style.display = 'none';
+    render();
+  });
+
+  document.getElementById('order-list').addEventListener('click', e => {
+    if (e.target.dataset.action !== 'audit') return;
+    const orders = ERP.store.get('erp_orders', []);
+    orders[Number(e.target.dataset.index)].status = '已审核';
+    ERP.store.set('erp_orders', orders);
+    ERP.toast('审核成功');
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

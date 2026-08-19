@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# pytest
+.pytest_cache/
+
+# 运行产物（HTML 报告、trace、截图），不入库
+web-ui-testing/reports/
+
+# 虚拟环境
+.venv/

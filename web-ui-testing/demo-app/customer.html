@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>客户管理 - ERP 系统</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main-wrap">
+    <header id="topbar"></header>
+    <main class="content">
+
+      <button id="btn-add" class="primary">新增客户</button>
+
+      <div class="form-panel" id="add-form">
+        <form aria-label="客户编辑">
+          <label for="input-name">客户名称</label>
+          <input id="input-name" type="text">
+          <label for="input-mobile">手机号</label>
+          <input id="input-mobile" type="text">
+          <div style="margin-top:16px">
+            <button type="button" id="btn-save" class="primary">保存</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="toast" role="status"></div>
+
+      <div class="dialog" id="confirm-dialog" role="dialog" aria-label="删除确认">
+        <p>确认删除该客户？</p>
+        <button id="btn-confirm" class="primary">确认</button>
+        <button id="btn-cancel" class="plain">取消</button>
+      </div>
+
+      <div style="margin-top:20px">
+        <input id="input-search" type="text" placeholder="输入客户名称查询">
+        <table class="data-table">
+          <thead><tr><th>客户名称</th><th>手机号</th><th>操作</th></tr></thead>
+          <tbody id="customer-list"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  ERP.guard();
+  ERP.renderChrome('customer', '客户管理');
+
+  let editingIndex = -1;   // -1 表示新增模式
+  let deletingIndex = -1;
+
+  function render(filter) {
+    const customers = ERP.store.get('erp_customers', []);
+    const tbody = document.getElementById('customer-list');
+    tbody.innerHTML = '';
+    customers.forEach((c, i) => {
+      if (filter && !c.name.includes(filter)) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${c.name}</td><td>${c.mobile}</td>` +
+        `<td><button type="button" data-action="edit" data-index="${i}">编辑</button> ` +
+        `<button type="button" data-action="delete" data-index="${i}">删除</button></td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('btn-add').addEventListener('click', () => {
+    editingIndex = -1;
+    document.getElementById('input-name').value = '';
+    document.getElementById('input-mobile').value = '';
+    document.getElementById('add-form').style.display = 'block';
+  });
+
+  document.getElementById('customer-list').addEventListener('click', e => {
+    const action = e.target.dataset.action;
+    const index = Number(e.target.dataset.index);
+    const customers = ERP.store.get('erp_customers', []);
+    if (action === 'edit') {
+      editingIndex = index;
+      document.getElementById('input-name').value = customers[index].name;
+      document.getElementById('input-mobile').value = customers[index].mobile;
+      document.getElementById('add-form').style.display = 'block';
+    } else if (action === 'delete') {
+      deletingIndex = index;
+      document.getElementById('confirm-dialog').style.display = 'block';
+    }
+  });
+
+  document.getElementById('btn-save').addEventListener('click', () => {
+    const name = document.getElementById('input-name').value.trim();
+    const mobile = document.getElementById('input-mobile').value.trim();
+    if (!name || !mobile) return;
+    const customers = ERP.store.get('erp_customers', []);
+    if (editingIndex >= 0) {
+      customers[editingIndex] = { name, mobile };
+    } else {
+      customers.push({ name, mobile });
+    }
+    ERP.store.set('erp_customers', customers);
+    ERP.toast('保存成功');
+    document.getElementById('add-form').style.display = 'none';
+    render(document.getElementById('input-search').value.trim());
+  });
+
+  document.getElementById('btn-confirm').addEventListener('click', () => {
+    const customers = ERP.store.get('erp_customers', []);
+    customers.splice(deletingIndex, 1);
+    ERP.store.set('erp_customers', customers);
+    document.getElementById('confirm-dialog').style.display = 'none';
+    ERP.toast('删除成功');
+    render(document.getElementById('input-search').value.trim());
+  });
+
+  document.getElementById('btn-cancel').addEventListener('click', () => {
+    document.getElementById('confirm-dialog').style.display = 'none';
+  });
+
+  document.getElementById('input-search').addEventListener('input', e => render(e.target.value.trim()));
+
+  render('');
+</script>
+</body>
+</html>

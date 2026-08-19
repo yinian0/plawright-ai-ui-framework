@@ -1,0 +1,32 @@
+module,page_id,page_name,route,element_id,element_name,element_type,locator_type,locator_value,locator_name,playwright_locator,status,source,last_verified_at,remark
+DEMO,demo.customer.list,客户管理,demo-app/customer.html,customer.add_button,新增客户,button,role,button,新增客户,"page.get_by_role('button', name='新增客户')",verified,aria_snapshot,2026-08-19,客户列表新增按钮
+DEMO,demo.customer.edit,客户编辑,demo-app/customer.html,customer.name_input,客户名称,textbox,label,客户名称,客户名称,"page.get_by_label('客户名称')",verified,aria_snapshot,2026-08-19,
+DEMO,demo.customer.edit,客户编辑,demo-app/customer.html,customer.mobile_input,手机号,textbox,label,手机号,手机号,"page.get_by_label('手机号')",verified,aria_snapshot,2026-08-19,
+DEMO,demo.customer.edit,客户编辑,demo-app/customer.html,customer.save_button,保存,button,role,button,保存,"page.get_by_role('button', name='保存')",verified,aria_snapshot,2026-08-19,
+DEMO,demo.customer.list,客户管理,demo-app/customer.html,customer.search_input,客户查询,textbox,placeholder,输入客户名称查询,输入客户名称查询,"page.get_by_placeholder('输入客户名称查询')",verified,aria_snapshot,2026-08-19,列表查询输入框
+DEMO,demo.customer.list,客户管理,demo-app/customer.html,customer.edit_button,编辑,button,role,button,编辑,"page.get_by_role('button', name='编辑')",verified,aria_snapshot,2026-08-19,客户列表行内编辑按钮
+DEMO,demo.customer.list,客户管理,demo-app/customer.html,customer.delete_button,删除,button,role,button,删除,"page.get_by_role('button', name='删除')",verified,aria_snapshot,2026-08-19,客户列表行内删除按钮
+COMMON,common.dialog,公共弹窗,,common.dialog.confirm,确认,button,role,button,确认,"page.get_by_role('button', name='确认')",verified,aria_snapshot,2026-08-19,公共确认按钮（格式示例）
+AUTH,auth.login,登录,demo-app/login.html,auth.username_input,账号,textbox,label,账号,账号,"page.get_by_label('账号')",verified,aria_snapshot,2026-08-19,
+AUTH,auth.login,登录,demo-app/login.html,auth.password_input,密码,textbox,label,密码,密码,"page.get_by_label('密码')",verified,aria_snapshot,2026-08-19,
+AUTH,auth.login,登录,demo-app/login.html,auth.login_button,登录,button,role,button,登录,"page.get_by_role('button', name='登录')",verified,aria_snapshot,2026-08-19,
+COMMON,common.nav,公共导航,,common.nav.dashboard,首页,link,role,link,首页,"page.get_by_role('link', name='首页')",verified,aria_snapshot,2026-08-19,
+COMMON,common.nav,公共导航,,common.nav.customer,客户管理,link,role,link,客户管理,"page.get_by_role('link', name='客户管理')",verified,aria_snapshot,2026-08-19,
+COMMON,common.nav,公共导航,,common.nav.product,商品管理,link,role,link,商品管理,"page.get_by_role('link', name='商品管理')",verified,aria_snapshot,2026-08-19,
+COMMON,common.nav,公共导航,,common.nav.order,销售订单,link,role,link,销售订单,"page.get_by_role('link', name='销售订单')",verified,aria_snapshot,2026-08-19,
+COMMON,common.nav,公共导航,,common.nav.logout,退出登录,link,role,link,退出登录,"page.get_by_role('link', name='退出登录')",verified,aria_snapshot,2026-08-19,
+COMMON,common.nav,公共导航,,common.nav.basic_group,基础资料,button,role,button,基础资料,"page.get_by_role('button', name='基础资料')",verified,aria_snapshot,2026-08-19,侧边栏分组展开按钮
+COMMON,common.nav,公共导航,,common.nav.sales_group,销售管理,button,role,button,销售管理,"page.get_by_role('button', name='销售管理')",verified,aria_snapshot,2026-08-19,侧边栏分组展开按钮
+COMMON,common.topbar,公共顶栏,,common.topbar.user_menu,用户菜单,button,role,button,用户菜单,"page.get_by_role('button', name='用户菜单')",verified,aria_snapshot,2026-08-19,顶栏用户下拉（aria-label）
+PRODUCT,erp.product.list,商品管理,demo-app/product.html,product.add_button,新增商品,button,role,button,新增商品,"page.get_by_role('button', name='新增商品')",verified,aria_snapshot,2026-08-19,
+PRODUCT,erp.product.edit,商品编辑,demo-app/product.html,product.name_input,商品名称,textbox,label,商品名称,商品名称,"page.get_by_label('商品名称')",verified,aria_snapshot,2026-08-19,
+PRODUCT,erp.product.edit,商品编辑,demo-app/product.html,product.price_input,价格,textbox,label,价格,价格,"page.get_by_label('价格')",verified,aria_snapshot,2026-08-19,
+PRODUCT,erp.product.edit,商品编辑,demo-app/product.html,product.stock_input,库存,textbox,label,库存,库存,"page.get_by_label('库存')",verified,aria_snapshot,2026-08-19,
+PRODUCT,erp.product.edit,商品编辑,demo-app/product.html,product.save_button,保存,button,role,button,保存,"page.get_by_role('button', name='保存')",verified,aria_snapshot,2026-08-19,
+PRODUCT,erp.product.list,商品管理,demo-app/product.html,product.search_input,商品查询,textbox,placeholder,输入商品名称查询,输入商品名称查询,"page.get_by_placeholder('输入商品名称查询')",verified,aria_snapshot,2026-08-19,
+ORDER,erp.order.list,订单管理,demo-app/order.html,order.add_button,新建订单,button,role,button,新建订单,"page.get_by_role('button', name='新建订单')",verified,aria_snapshot,2026-08-19,
+ORDER,erp.order.edit,订单编辑,demo-app/order.html,order.customer_select,客户,combobox,label,客户,客户,"page.get_by_label('客户')",verified,aria_snapshot,2026-08-19,下拉选择客户
+ORDER,erp.order.edit,订单编辑,demo-app/order.html,order.product_select,商品,combobox,label,商品,商品,"page.get_by_label('商品')",verified,aria_snapshot,2026-08-19,下拉选择商品
+ORDER,erp.order.edit,订单编辑,demo-app/order.html,order.quantity_input,数量,textbox,label,数量,数量,"page.get_by_label('数量')",verified,aria_snapshot,2026-08-19,
+ORDER,erp.order.edit,订单编辑,demo-app/order.html,order.save_button,保存,button,role,button,保存,"page.get_by_role('button', name='保存')",verified,aria_snapshot,2026-08-19,
+ORDER,erp.order.list,订单管理,demo-app/order.html,order.audit_button,审核,button,role,button,审核,"page.get_by_role('button', name='审核')",verified,aria_snapshot,2026-08-19,待审核订单行内审核按钮
